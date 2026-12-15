@@ -11,7 +11,7 @@ const date=new Date().toLocaleDateString('ja-JP',{month:'long',day:'numeric',wee
 $('#app').innerHTML=`<div class="studio-shell">
 <header class="studio-header">
   <a class="studio-brand" href="#" onclick="go('home');return false" aria-label="三日坊主タイピング ホーム">
-    <span class="studio-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <img class="studio-brand-mark" src="/studio-mark.svg?v=20261215-2" alt="" width="42" height="42">
     <span class="studio-brand-copy"><strong>三日坊主タイピング</strong><small>TYPING STUDIO</small></span>
   </a>
   <nav class="studio-nav" aria-label="メインメニュー">
