@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="三日坊主タイピング">
+  <defs>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#287c8e"/>
+      <stop offset="1" stop-color="#55bba9"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="#e9f7f4"/>
+  <rect x="7" y="7" width="50" height="50" rx="14" fill="#f1fbf8" opacity=".62"/>
+  <g fill="url(#bar)">
+    <rect x="13" y="34" width="10" height="17" rx="4.8"/>
+    <rect x="27" y="17" width="10" height="34" rx="4.8"/>
+    <rect x="41" y="27" width="10" height="24" rx="4.8"/>
+  </g>
+</svg>
