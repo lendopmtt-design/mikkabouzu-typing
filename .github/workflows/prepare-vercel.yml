@@ -1,0 +1,25 @@
+name: Prepare Vercel static root
+on:
+  push:
+    branches:
+      - site-update
+    paths:
+      - .github/workflows/prepare-vercel.yml
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: site-update
+          fetch-depth: 0
+      - name: Copy the recovered static site to the deployment root
+        run: |
+          cp src/src/* .
+          git add -- *.html *.css *.js *.txt *.xml *.png *.ico *.webp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: prepare static site root for Vercel"
+          git push origin HEAD:site-update
