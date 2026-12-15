@@ -1,0 +1,54 @@
+/* TYPING STUDIO · three-minute assessment */
+:root{--studio-blue:#3976d8;--studio-blue-soft:#edf4ff;--studio-mint:#dff5eb;--studio-ink:#203047;--studio-muted:#6e7d8f;--studio-line:#e4ebf2}
+.diagnostic-intro-page{background:#f7fafc;color:var(--studio-ink)}
+.diagnostic-intro-page .main{max-width:1180px}
+.ds-intro{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,.8fr);gap:22px;margin:14px 0 42px}
+.ds-intro-main,.ds-guide{background:#fff;border:1px solid var(--studio-line);border-radius:22px;box-shadow:0 12px 34px #24446a0b}
+.ds-intro-main{padding:clamp(24px,5vw,58px);position:relative;overflow:hidden}
+.ds-intro-main:after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-95px;top:-120px;background:linear-gradient(135deg,var(--studio-blue-soft),var(--studio-mint));opacity:.8}
+.ds-chip{display:inline-flex;padding:8px 12px;border-radius:30px;background:var(--studio-blue-soft);color:var(--studio-blue);font-size:11px;font-weight:800;letter-spacing:.1em;position:relative;z-index:1}
+.ds-intro-main h2{font-size:clamp(32px,5vw,54px);line-height:1.35;letter-spacing:-.04em;margin:24px 0 14px;position:relative;z-index:1}
+.ds-intro-main h2 em{font-style:normal;color:var(--studio-blue)}
+.ds-intro-main>p:not(.ds-caution){font-size:15px;line-height:2;color:var(--studio-muted);max-width:600px;position:relative;z-index:1}
+.ds-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:30px 0;position:relative;z-index:1}
+.ds-facts div{padding:15px;background:#f7fafc;border:1px solid var(--studio-line);border-radius:13px;display:flex;flex-direction:column;gap:5px}
+.ds-facts b{font-size:20px;color:var(--studio-ink)}.ds-facts span{font-size:11px;color:var(--studio-muted)}
+.ds-start{min-height:54px;padding:0 26px;background:var(--studio-blue);border-radius:12px;font-size:15px;box-shadow:0 8px 18px #3976d82b;position:relative;z-index:1}
+.ds-start:hover{background:#285fb8}
+.ds-caution{font-size:11px;line-height:1.8;color:var(--studio-muted);margin:16px 0 0;position:relative;z-index:1}
+.ds-guide{padding:26px;align-self:stretch;background:linear-gradient(160deg,#fff 55%,#f0faf5)}
+.ds-guide-icon{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:var(--studio-mint);font-size:25px;color:#27865e}
+.ds-guide h3{font-size:18px;margin:20px 0 12px}
+.ds-guide ol{padding-left:21px;margin:0;color:#536477;font-size:13px;line-height:2.2}
+.ds-guide li{padding-left:4px}
+.ds-guide-note{margin-top:22px;padding:13px 14px;background:#f1f6fc;border-radius:10px;color:#5e7188;font-size:12px;line-height:1.8}
+.diagnostic-session{background:#f7fafc}
+.diagnostic-session .workspace{max-width:1160px}
+.diagnostic-session .session-top,.diagnostic-session .workspace>.card{border:1px solid var(--studio-line);border-radius:18px;background:#fff;box-shadow:0 8px 28px #24446a0a}
+.diagnostic-session .session-top{padding:20px 24px;margin-bottom:16px}
+.diagnostic-session .session-top h2{font-size:22px;color:var(--studio-ink)}
+.diagnostic-session .timer{color:var(--studio-blue);font-size:34px;font-variant-numeric:tabular-nums}
+.diagnostic-session .reference{background:#f8fbff;border:1px solid var(--studio-line);border-radius:12px;line-height:2.1}
+.diagnostic-session .typing{border:2px solid #d9e5f3;border-radius:12px;min-height:170px}
+.diagnostic-session .typing:focus{border-color:var(--studio-blue);box-shadow:0 0 0 4px #3976d81c}
+.diagnostic-result-page{background:#f7fafc}
+.diagnostic-result-page .main{max-width:1160px}
+.diagnostic-result-page .intro{padding-bottom:12px}
+.diagnostic-result-page .intro h1{color:var(--studio-ink)}
+.diagnostic-result-page .estimate-card{display:none!important}
+.diagnostic-result-page .diagnostic-result-panel{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin:22px 0}
+.diagnostic-result-page .diagnostic-grade-award,.diagnostic-result-page .diagnostic-result-projection{padding:clamp(22px,4vw,38px);border:1px solid var(--studio-line);border-radius:20px;background:#fff;box-shadow:0 10px 30px #24446a0b}
+.diagnostic-result-page .diagnostic-grade-award{background:linear-gradient(145deg,#fff 45%,#eef5ff)}
+.diagnostic-result-page .diagnostic-grade-award h2,.diagnostic-result-page .diagnostic-result-projection h2{font-size:17px;color:var(--studio-muted);margin:18px 0 8px}
+.diagnostic-result-page .diagnostic-grade-award>strong{display:block;font-size:clamp(42px,7vw,64px);line-height:1.2;color:var(--studio-blue);letter-spacing:-.04em}
+.diagnostic-result-page .diagnostic-result-projection>strong{display:block;font-size:clamp(36px,5vw,52px);color:#26865e;line-height:1.3}
+.diagnostic-result-page .diagnostic-result-projection>strong small{font-size:14px;margin-left:7px}
+.diagnostic-result-page .diagnostic-kicker{font-size:10px;letter-spacing:.12em;color:var(--studio-blue);font-weight:800}
+.diagnostic-result-page .diagnostic-grade-award p,.diagnostic-result-page .diagnostic-result-projection p{font-size:13px;line-height:1.9;color:var(--studio-muted)}
+.diagnostic-result-page .diagnostic-grade-award>small{font-size:11px;line-height:1.8;color:var(--studio-muted)}
+.diagnostic-result-page .diagnostic-result-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.diagnostic-result-page .diagnostic-result-stats span{display:flex;justify-content:space-between;align-items:center;padding:18px;background:#fff;border:1px solid var(--studio-line);border-radius:13px;color:var(--studio-muted);font-size:13px}
+.diagnostic-result-page .diagnostic-result-stats b{font-size:20px;color:var(--studio-ink)}
+.diagnostic-result-page .result-grid{gap:12px}
+@media(max-width:760px){.ds-intro{grid-template-columns:1fr}.ds-intro-main{padding:26px 22px}.ds-guide{padding:22px}.ds-facts{gap:7px}.ds-facts div{padding:11px 9px}.ds-facts b{font-size:17px}.ds-start{width:100%}.diagnostic-result-page .diagnostic-result-panel{grid-template-columns:1fr}.diagnostic-result-page .diagnostic-result-stats{grid-template-columns:1fr}.diagnostic-result-page .diagnostic-result-stats span{padding:13px 16px}.diagnostic-session .session-top{padding:15px}.diagnostic-session .timer{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.ds-start{transition:none}}
