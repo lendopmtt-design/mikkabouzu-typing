@@ -6,7 +6,28 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageOK=tr
 function toast(t){$('#toast').textContent=t;$('#toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('#toast').classList.remove('show'),3500)}
 const navs=[['home','⌂','ホーム'],['coach','✦','自分専用コーチ'],['practice','⌨','タイピング練習'],['word','▤','Wordトレーニング'],['records','▥','成長記録'],['collection','◇','知識の図鑑'],['settings','⚙','設定・データ']];
 function go(p){if(session?.active||roman?.active||wordRunning){if(!confirm('練習を中断して移動しますか？途中の結果は保存されません。'))return}clearInterval(tick);clearInterval(romanTick);clearInterval(wordTick);session=null;roman=null;wordRunning=false;page=p;document.body.classList.remove('focus-view');render();window.scrollTo(0,0)}
-function shell(content){$('#app').innerHTML=`<div class="shell"><aside class="sidebar"><a class="brand" href="#" onclick="go('home');return false"><span class="logo"><i></i><i></i><i></i></span>TYPE STEP</a><div class="tagline">毎日、ひとつ先へ。</div><nav class="nav" aria-label="メインメニュー">${navs.map(([p,i,l])=>`<button class="${page===p?'active':''}" onclick="go('${p}')"><span class="ico">${i}</span>${l}</button>`).join('')}</nav><div class="side-goal"><span class="small">YOUR GOAL</span><b>日検 ワープロ 1級</b>正確に打つ。その先へ。<div class="progress-track"><i style="width:${Math.min(100,best()/700*100)}%"></i></div><span class="small">速度 ＋ Word文書作成</span></div><div class="side-foot">自分のペースで、続けよう。<br>記録はこのブラウザに保存</div></aside><main class="main"><header class="topbar"><span>あなたの、小さな練習室。</span><span class="pill"><i class="dot"></i>日検1級を目指して <span style="margin-left:8px">${new Date().toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'})}</span></span></header>${!storageOK?'<p class="error-banner">ブラウザ保存が利用できません。設定から記録を書き出してください。</p>':''}${content}<p class="bottom-note">TYPE STEP は独自の学習サイトです。日検・e-typingの公式サービスではありません。判定は練習用の目安です。<br><a href="https://www.goukaku.ne.jp/test_wordpro.html" target="_blank" rel="noopener">日検の公式試験基準・過去問題 ↗</a>　／　PCのキーボードと日本語IMEでの練習をおすすめします。</p></main></div>`}
+function shell(content){
+const date=new Date().toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'});
+$('#app').innerHTML=`<div class="studio-shell">
+<header class="studio-header">
+  <a class="studio-brand" href="#" onclick="go('home');return false" aria-label="三日坊主タイピング ホーム">
+    <span class="studio-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="studio-brand-copy"><strong>三日坊主タイピング</strong><small>TYPING STUDIO</small></span>
+  </a>
+  <nav class="studio-nav" aria-label="メインメニュー">
+    ${navs.map(([p,i,l])=>`<button class="${page===p?'active':''}" aria-current="${page===p?'page':'false'}" onclick="go('${p}')"><span class="studio-nav-icon" aria-hidden="true">${i}</span><span>${l}</span></button>`).join('')}
+  </nav>
+  <div class="studio-header-tools">
+    <span class="studio-date">${date}</span>
+    <button class="studio-settings" onclick="go('settings')" aria-label="設定を開く">⚙ <span>設定</span></button>
+  </div>
+</header>
+<main class="main studio-main">
+  ${!storageOK?'<p class="error-banner">ブラウザ保存が利用できません。設定から記録を書き出してください。</p>':''}
+  ${content}
+  <p class="bottom-note">三日坊主タイピングは独自の学習サイトです。日検・e-typingの公式サービスではありません。判定は練習用の目安です。<br><a href="https://www.goukaku.ne.jp/test_wordpro.html" target="_blank" rel="noopener">日検の公式試験基準・過去問題 ↗</a>　／　PCのキーボードと日本語IMEでの練習をおすすめします。</p>
+</main></div>`;
+}
 function heading(k,title,sub){return `<div class="intro"><div><p class="eyebrow">${k}</p><h1>${title}</h1><p class="sub">${sub}</p></div><span class="pill">✧ あなたのペースで</span></div>`}
 function best(){return Math.max(0,...state.records.filter(r=>r.mode==='exam'&&r.full).map(r=>r.net))}
 function estimateDiagnostic(result,elapsed,full){if(!full||elapsed<180||typeof ExamGrades==='undefined')return null;const byGrade=ExamGrades.map(g=>{const score=Math.round(Math.max(0,result.count-result.errors*g.penalty)*600/Math.max(1,elapsed));return{name:g.name,minimum:g.minimum,penalty:g.penalty,score,met:score>=g.minimum}});return{targetGrade:state.coach?.grade||'1級',bestGrade:byGrade.filter(g=>g.met).at(-1)?.name||'基準未満',byGrade,accuracy:result.accuracy,elapsed,estimated:true}}
