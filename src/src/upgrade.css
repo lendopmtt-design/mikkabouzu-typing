@@ -22,3 +22,14 @@ body.focus-view :is(#timer,#roman-timer,#word-timer,#lesson-clock){left:0}
 @media(max-width:700px){:is(#timer,#roman-timer,#word-timer,#lesson-clock){left:0}body:has(:is(#timer,#roman-timer,#word-timer,#lesson-clock)){padding-top:86px}body:has(:is(#timer,#roman-timer,#word-timer,#lesson-clock)) .main{padding-top:0}}
 @media(max-width:600px){:is(#timer,#roman-timer,#word-timer,#lesson-clock){height:64px;font-size:34px;gap:16px;padding-top:max(10px,env(safe-area-inset-top))}body:has(:is(#timer,#roman-timer,#word-timer,#lesson-clock)){padding-top:76px}body:has(:is(#timer,#roman-timer,#word-timer,#lesson-clock)) .main{padding-top:0}}
 @media print{:is(#timer,#roman-timer,#word-timer,#lesson-clock){position:static;box-shadow:none;background:white;color:black}body:has(:is(#timer,#roman-timer,#word-timer,#lesson-clock)) .main{padding-top:0}}
+
+/* Three-minute diagnostic estimate */
+.estimate-card{margin:20px 0;border:1px solid #d4e8e4;background:linear-gradient(135deg,#f5fbff 0%,#f3fbf7 100%)}
+.estimate-highlight{display:flex;align-items:baseline;gap:12px;margin:10px 0 16px;color:#246b78}
+.estimate-highlight strong{font-size:clamp(28px,5vw,38px);line-height:1.2}
+.estimate-highlight span{font-size:13px;color:var(--muted)}
+.estimate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.estimate-grid>div{min-width:0;padding:13px;border:1px solid #dcebe7;border-radius:12px;background:#fff}
+.estimate-grid span{display:block;color:var(--muted);font-size:12px}
+.estimate-grid b{display:block;margin-top:6px;font-size:clamp(15px,2.5vw,20px);overflow-wrap:anywhere}
+@media(max-width:560px){.estimate-grid{grid-template-columns:1fr}.estimate-grid>div{display:flex;align-items:center;justify-content:space-between;gap:12px}.estimate-grid b{margin:0;text-align:right}}
