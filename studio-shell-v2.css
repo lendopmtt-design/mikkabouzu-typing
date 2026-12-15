@@ -279,3 +279,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
  .studio-brand-copy strong{font-size:12px!important}
  .studio-main>.home-diagnostic-feature{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Unified TYPING STUDIO identity: supplied three-bar mint mark */
+.studio-brand-mark{display:block!important;flex:0 0 42px!important;width:42px!important;height:42px!important;padding:0!important;object-fit:contain!important;border-radius:12px!important;background:transparent!important;box-shadow:none!important}
+.studio-brand{gap:11px!important}
+@media(max-width:900px){.studio-brand-mark{width:38px!important;height:38px!important;flex-basis:38px!important}}
+/* If a legacy page renders the former sprout image, normalize its dimensions. */
+.brand .brand-sprout{width:42px!important;height:42px!important;flex-basis:42px!important;object-fit:contain!important}
