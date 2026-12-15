@@ -1,0 +1,63 @@
+name: Recover production source
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/recover-source.yml
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: recover-source
+          fetch-depth: 0
+      - name: Restore all published static files
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.request import urlopen
+          base = "https://mikkabouzu-typing.vercel.app/"
+          names = """
+          about.html account.css account.js app.js apple-touch-icon.png autoscroll.js
+          chat-practice.css chat-practice.js coach-model.js coach-plus.css coach-plus.js
+          community.css community.js countdown.js dashboard-model.js data.js direct-input.js
+          exam-grades.js expansion-data.js favicon-sprout-48.png favicon.ico feedback.js
+          index.html japanese-extra.js layout-refresh-base.css layout-refresh.css layout-refresh.js
+          major-update.css major-update.js more-practice.js nov13.css nov13.js opening.css opening.js
+          paper-practice.js practice-bank.js practice-plus.js race-mode-loader.js
+          race-mode-part000.txt race-mode-part001.txt race-mode-part002.txt race-mode-part003.txt
+          race-mode-part004.txt race-mode-part005.txt race-mode-part006.txt race-mode-part007.txt
+          race-mode-part008.txt race-mode-part009.txt race-mode-part010.txt race-mode-part011.txt
+          race-mode-part012.txt race-mode-part013.txt race-mode-part014.txt race-mode-part015.txt
+          race-mode-part016.txt race-mode-part017.txt race-mode-part018.txt race-mode-part019.txt
+          race-mode-part020.txt race-mode-part021.txt race-mode-part022.txt race-mode-part023.txt
+          race-mode-part024.txt result-analysis-integration.js result-analysis.css result-analysis.js
+          robots.txt sitemap.xml style.css sync-merge.js training-update.js tree-model.js
+          tree-room.webp updates.css updates.js upgrade.css upgrade.js weekly-model.js
+          weekly-schedule.css weekly-schedule.js
+          """.split()
+          assert len(names) == 80, len(names)
+          root = Path("src/src")
+          root.mkdir(parents=True, exist_ok=True)
+          total = 0
+          for name in names:
+              with urlopen(base + name, timeout=40) as response:
+                  data = response.read()
+                  if response.status != 200 or not data:
+                      raise RuntimeError(f"Bad response for {name}")
+              (root / name).write_bytes(data)
+              total += len(data)
+              print(f"{name}: {len(data)} bytes")
+          print(f"Restored {len(names)} files / {total} bytes")
+          PY
+      - name: Commit restored source
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/src
+          git commit -m "chore: restore complete production source"
+          git push origin HEAD:recover-source
