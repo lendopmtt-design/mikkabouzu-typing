@@ -36,3 +36,14 @@
 .diagnostic-result-stats{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 24px;padding-top:12px;border-top:1px solid #dcebe5;font-size:12px;color:#627873}
 .diagnostic-result-stats b{color:#294e48;margin-left:5px}
 @media(max-width:760px){.diagnostic-feature{grid-template-columns:1fr;padding:20px;gap:16px}.diagnostic-feature h2{font-size:20px}.diagnostic-feature-result{min-height:0}.diagnostic-result-panel{grid-template-columns:1fr;padding:19px}.diagnostic-result-number{text-align:left}.diagnostic-result-stats{grid-column:1}}
+
+/* Grade estimate and 10-minute projection in assessment results */
+.diagnostic-result-panel{grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:20px 26px;align-items:stretch}
+.diagnostic-grade-award,.diagnostic-result-projection{padding:18px 20px;border-radius:13px;background:#ffffffb8;border:1px solid #dcebe5}
+.diagnostic-grade-award h2,.diagnostic-result-projection h2{font-size:17px;margin:8px 0;color:#345a53}
+.diagnostic-grade-award>strong{display:block;font-size:clamp(32px,4vw,44px);line-height:1.2;color:#258372;margin:6px 0}
+.diagnostic-grade-award p,.diagnostic-result-projection p{font-size:11px;line-height:1.8;color:#607873;margin:8px 0}
+.diagnostic-grade-award small{display:block;font-size:10px;line-height:1.7;color:#84938f}
+.diagnostic-result-projection>strong{display:block;font-size:clamp(30px,3.5vw,40px);color:#315f59;letter-spacing:-.04em;margin:8px 0}
+.diagnostic-result-projection>strong small{font-size:12px;margin-left:6px}
+@media(max-width:760px){.diagnostic-result-panel{grid-template-columns:1fr}.diagnostic-grade-award,.diagnostic-result-projection{padding:16px}}
