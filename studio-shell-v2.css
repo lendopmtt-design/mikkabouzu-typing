@@ -249,3 +249,33 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
  .studio-main .layout-home-side{display:grid;grid-template-columns:1fr}
  .typing-layout .studio-main{padding:10px 12px 20px!important}
 }
+
+
+/* Final shell lock: the application has one horizontal navigation system. */
+#app>.studio-shell{display:block!important;min-height:100vh!important;width:100%!important}
+#app>.studio-shell>.studio-header{display:grid!important;grid-template-columns:210px minmax(0,1fr) auto!important;align-items:center!important}
+#app>.studio-shell>.studio-main{display:block!important;grid-column:auto!important;width:min(100%,1580px)!important;margin:0 auto!important}
+#app>.studio-shell .sidebar,#app>.studio-shell aside.sidebar{display:none!important}
+.studio-nav-more{border:1px solid #dbe8ec!important;background:#fff!important}
+.studio-nav-more.active{background:#eaf4f4!important}
+.studio-account-link{min-height:38px;padding:0 15px;border:1px solid #d8e5eb;border-radius:999px;background:#fff;color:#315c77;font-size:11px;font-weight:800;white-space:nowrap}
+.studio-account-link:hover{background:#f0f8f7;border-color:#b8d9d1}
+.studio-nav button{flex:0 1 auto;min-width:0}
+@media(max-width:1250px){
+ #app>.studio-shell>.studio-header{grid-template-columns:180px minmax(0,1fr) auto!important}
+ .studio-nav{overflow-x:auto!important;justify-content:flex-start!important}
+ .studio-nav button{padding-left:9px!important;padding-right:9px!important}
+ .studio-account-link{padding:0 10px;font-size:10px}
+}
+@media(max-width:900px){
+ #app>.studio-shell>.studio-header{grid-template-columns:1fr auto!important;grid-template-rows:48px 48px!important;min-height:106px!important}
+ .studio-nav{grid-column:1/-1!important;grid-row:2!important;width:100%!important}
+ .studio-header-tools{grid-column:2!important;grid-row:1!important}
+ .studio-account-link{min-height:32px}
+}
+@media(max-width:520px){
+ .studio-account-link{font-size:0!important;width:36px!important;padding:0!important;position:relative}
+ .studio-account-link:after{content:"人";font-size:14px}
+ .studio-brand-copy strong{font-size:12px!important}
+ .studio-main>.home-diagnostic-feature{grid-template-columns:minmax(0,1fr)!important}
+}
