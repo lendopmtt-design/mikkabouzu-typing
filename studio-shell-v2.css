@@ -286,3 +286,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 @media(max-width:900px){.studio-brand-mark{width:38px!important;height:38px!important;flex-basis:38px!important}}
 /* If a legacy page renders the former sprout image, normalize its dimensions. */
 .brand .brand-sprout{width:42px!important;height:42px!important;flex-basis:42px!important;object-fit:contain!important}
+
+/* Legacy shell fallback: reuse the same identity instead of the former green sprout. */
+.brand .logo,.brand .brand-key{display:block!important;position:relative!important;width:42px!important;height:42px!important;flex:0 0 42px!important;padding:0!important;border:0!important;border-radius:12px!important;background:#e9f7f4 url('/studio-mark.svg?v=20261215-2') center/contain no-repeat!important;box-shadow:none!important;font-size:0!important}
+.brand .logo i,.brand .brand-key>*{display:none!important}
