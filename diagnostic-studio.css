@@ -52,3 +52,24 @@
 .diagnostic-result-page .result-grid{gap:12px}
 @media(max-width:760px){.ds-intro{grid-template-columns:1fr}.ds-intro-main{padding:26px 22px}.ds-guide{padding:22px}.ds-facts{gap:7px}.ds-facts div{padding:11px 9px}.ds-facts b{font-size:17px}.ds-start{width:100%}.diagnostic-result-page .diagnostic-result-panel{grid-template-columns:1fr}.diagnostic-result-page .diagnostic-result-stats{grid-template-columns:1fr}.diagnostic-result-page .diagnostic-result-stats span{padding:13px 16px}.diagnostic-session .session-top{padding:15px}.diagnostic-session .timer{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.ds-start{transition:none}}
+
+
+/* Home: prominent 3-minute assessment feature */
+.home-diagnostic-feature{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:24px;align-items:center;overflow:hidden;margin:0 0 28px;padding:clamp(24px,4vw,42px);border:1px solid #cfe8e5;border-radius:24px;background:linear-gradient(112deg,#f1fbfa 0%,#f5f9ff 58%,#e8f4ff 100%);box-shadow:0 12px 34px rgba(48,100,125,.09)}
+.home-diagnostic-copy{position:relative;z-index:1;max-width:720px}
+.home-diagnostic-eyebrow{display:inline-flex;align-items:center;padding:6px 11px;border-radius:999px;background:#dff3ef;color:#267b70;font-size:11px;font-weight:800;letter-spacing:.13em}
+.home-diagnostic-copy h2{margin:12px 0 8px;color:#173b52;font-size:clamp(27px,3.2vw,39px);line-height:1.2;letter-spacing:-.035em}
+.home-diagnostic-copy>p{max-width:650px;margin:0;color:#526b7a;font-size:15px;line-height:1.9}
+.home-diagnostic-meta{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0 20px}
+.home-diagnostic-meta span{padding:7px 11px;border:1px solid #d7e8eb;border-radius:9px;background:rgba(255,255,255,.76);color:#426477;font-size:12px;font-weight:700}
+.home-diagnostic-button{display:inline-flex;align-items:center;justify-content:center;gap:22px;min-height:52px;padding:0 23px;border:0;border-radius:13px;background:linear-gradient(105deg,#287f9e,#268e89);box-shadow:0 7px 16px rgba(39,126,143,.2);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.home-diagnostic-button:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(39,126,143,.25)}
+.home-diagnostic-button span{font-size:20px}
+.home-diagnostic-copy small{display:block;margin-top:11px;color:#718692;font-size:11px;line-height:1.6}
+.home-diagnostic-art{position:relative;display:grid;place-items:center;min-height:190px}
+.home-diagnostic-orbit{position:absolute;width:190px;height:190px;border:1px solid rgba(65,151,157,.22);border-radius:50%;box-shadow:0 0 0 20px rgba(255,255,255,.28),0 0 0 42px rgba(255,255,255,.18)}
+.home-diagnostic-key{position:relative;display:grid;place-items:center;width:112px;height:92px;border:1px solid #d5e9ed;border-radius:22px;background:linear-gradient(145deg,#fff,#e8f6f5);box-shadow:0 14px 28px rgba(45,105,125,.14);color:#328c91;font-size:48px;transform:rotate(-7deg)}
+.home-diagnostic-number{position:absolute;right:4px;bottom:2px;display:flex;align-items:baseline;gap:5px;padding:9px 13px;border:1px solid #d9e9ed;border-radius:12px;background:#fff;color:#1d657d;font-size:27px;font-weight:900;box-shadow:0 8px 20px rgba(45,105,125,.1)}
+.home-diagnostic-number span{font-size:10px;letter-spacing:.12em}
+.home-diagnostic-spark{position:absolute;top:7px;right:28px;color:#5bb9a8;font-size:29px}
+@media(max-width:760px){.home-diagnostic-feature{grid-template-columns:1fr;margin-bottom:22px;padding:23px 20px;border-radius:19px}.home-diagnostic-art{display:none}.home-diagnostic-copy h2{font-size:29px}.home-diagnostic-copy>p{font-size:14px}.home-diagnostic-button{width:100%}.home-diagnostic-meta{gap:6px}.home-diagnostic-meta span{font-size:11px;padding:6px 8px}}
