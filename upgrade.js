@@ -20,7 +20,7 @@ shell=function(content){
   }
   const tools=document.querySelector('.studio-header-tools');
   if(tools&&!tools.querySelector('.studio-account-link')){
-    tools.insertAdjacentHTML('beforeend',`<button class="studio-account-link" onclick="go('settings')">ログイン・アカウント</button>`);
+    tools.insertAdjacentHTML('beforeend',`<button class="studio-account-link" id="account-badge" type="button" onclick="go('account')">ログイン・アカウント</button>`);
   }
   const brand=document.querySelector('.studio-brand-copy small');
   if(brand)brand.textContent='TYPING STUDIO';
