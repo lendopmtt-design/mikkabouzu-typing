@@ -123,3 +123,35 @@ body[data-animation="off"] .opening-intro{display:none}
  .opening-mark{padding:8px}
  .opening-mark small{margin-top:10px}
 }
+
+/* Mascot appearance during the final seven seconds of the intro. */
+.opening-mascot{
+  position:absolute;z-index:5;right:clamp(12px,calc((100vw - 760px)/2),max(18px,calc((100vw - 760px)/2)));
+  bottom:clamp(10px,4vh,34px);width:clamp(112px,19vw,174px);height:auto;
+  opacity:0;transform:translate3d(190px,12px,0) rotate(8deg);pointer-events:none;
+  filter:drop-shadow(0 9px 10px rgba(43,112,107,.12));
+  animation:opening-cat-arrive 1.25s 13s cubic-bezier(.18,.78,.22,1.12) forwards,opening-cat-idle 2.2s 14.25s ease-in-out infinite;
+}
+.opening-mascot svg{display:block;width:100%;height:auto;overflow:visible}
+.opening-mascot-paw{
+  position:absolute;right:2%;top:1%;padding:4px 9px;border-radius:14px;
+  background:#fff;color:#379b8d;font-size:11px;font-weight:800;
+  box-shadow:0 3px 12px rgba(49,133,124,.12);
+  opacity:0;transform:scale(.7) rotate(8deg);
+  animation:opening-cat-pop .45s 15.1s ease-out forwards;
+}
+@keyframes opening-cat-arrive{
+  0%{opacity:0;transform:translate3d(190px,12px,0) rotate(8deg)}
+  72%{opacity:1;transform:translate3d(-8px,-5px,0) rotate(-3deg)}
+  88%{transform:translate3d(3px,0,0) rotate(1deg)}
+  100%{opacity:1;transform:translate3d(0,0,0) rotate(0)}
+}
+@keyframes opening-cat-idle{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes opening-cat-pop{to{opacity:1;transform:scale(1) rotate(0)}}
+.opening-quiet .opening-mascot{display:none}
+@media(max-width:520px){
+  .opening-mascot{width:clamp(88px,27vw,126px);right:8px;bottom:10px}
+}
+@media(max-height:480px){
+  .opening-mascot{width:92px;right:8px;bottom:4px}
+}
