@@ -99,7 +99,7 @@
 @keyframes opening-sheen{0%{opacity:0;transform:translate(-18px,42px) rotate(-24deg)}35%{opacity:.8}100%{opacity:0;transform:translate(18px,-38px) rotate(-24deg)}}
 @keyframes opening-spark{0%{opacity:0;transform:translateY(8px) scale(.5) rotate(-12deg)}35%{opacity:.9}100%{opacity:0;transform:translateY(-15px) scale(1.1) rotate(12deg)}}
 @keyframes opening-name{to{opacity:1;transform:translateY(0)}}
-@keyframes opening-away{0%,82%{opacity:1}100%{opacity:0}}
+@keyframes opening-away{0%,97%{opacity:1}100%{opacity:0}}
 .opening-quiet{animation-duration:1.1s}
 .opening-quiet *{animation:none!important}
 .opening-quiet .opening-scene{transform:none}
