@@ -50,5 +50,5 @@
   document.addEventListener('pointerdown', remove, true);
   document.addEventListener('keydown', remove, true);
   window.addEventListener('pagehide', remove, { once: true });
-  fallback = setTimeout(remove, preference === 'reduced' ? 1100 : 6800);
+  fallback = setTimeout(remove, preference === 'reduced' ? 1100 : 20000);
 })();
