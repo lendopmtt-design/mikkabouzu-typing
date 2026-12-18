@@ -4,7 +4,7 @@
   background:radial-gradient(ellipse at 50% 43%,#e7f7f2 0%,#f3fbf8 38%,#fbfefd 72%,#fff 100%);
   color:#174f55;pointer-events:auto;cursor:pointer;
   background-size:125% 125%;
-  animation:opening-away 20s cubic-bezier(.55,0,.45,1) both,opening-background 20s ease-in-out both;will-change:opacity;
+  animation:opening-away 7s cubic-bezier(.55,0,.45,1) both,opening-background 7s ease-in-out both;will-change:opacity;
 }
 .opening-intro::before,.opening-intro::after{
   content:"";position:absolute;z-index:0;width:min(62vw,560px);aspect-ratio:1;border-radius:50%;
@@ -99,7 +99,7 @@
 @keyframes opening-sheen{0%{opacity:0;transform:translate(-18px,42px) rotate(-24deg)}35%{opacity:.8}100%{opacity:0;transform:translate(18px,-38px) rotate(-24deg)}}
 @keyframes opening-spark{0%{opacity:0;transform:translateY(8px) scale(.5) rotate(-12deg)}35%{opacity:.9}100%{opacity:0;transform:translateY(-15px) scale(1.1) rotate(12deg)}}
 @keyframes opening-name{to{opacity:1;transform:translateY(0)}}
-@keyframes opening-away{0%,97%{opacity:1}100%{opacity:0}}
+@keyframes opening-away{0%,94%{opacity:1}100%{opacity:0}}
 .opening-quiet{animation-duration:1.1s}
 .opening-quiet *{animation:none!important}
 .opening-quiet .opening-scene{transform:none}
@@ -124,13 +124,13 @@ body[data-animation="off"] .opening-intro{display:none}
  .opening-mark small{margin-top:10px}
 }
 
-/* Mascot appearance during the final seven seconds of the intro. */
+/* Mascot appears near the end of the seven-second intro. */
 .opening-mascot{
   position:absolute;z-index:5;right:clamp(12px,calc((100vw - 760px)/2),max(18px,calc((100vw - 760px)/2)));
   bottom:clamp(10px,4vh,34px);width:clamp(112px,19vw,174px);height:auto;
   opacity:0;transform:translate3d(190px,12px,0) rotate(8deg);pointer-events:none;
   filter:drop-shadow(0 9px 10px rgba(43,112,107,.12));
-  animation:opening-cat-arrive 1.25s 13s cubic-bezier(.18,.78,.22,1.12) forwards,opening-cat-idle 2.2s 14.25s ease-in-out infinite;
+  animation:opening-cat-arrive 1.05s 3.8s cubic-bezier(.18,.78,.22,1.12) forwards,opening-cat-idle 1.5s 4.85s ease-in-out infinite;
 }
 .opening-mascot svg{display:block;width:100%;height:auto;overflow:visible}
 .opening-mascot-paw{
@@ -138,7 +138,7 @@ body[data-animation="off"] .opening-intro{display:none}
   background:#fff;color:#379b8d;font-size:11px;font-weight:800;
   box-shadow:0 3px 12px rgba(49,133,124,.12);
   opacity:0;transform:scale(.7) rotate(8deg);
-  animation:opening-cat-pop .45s 15.1s ease-out forwards;
+  animation:opening-cat-pop .35s 5.15s ease-out forwards;
 }
 @keyframes opening-cat-arrive{
   0%{opacity:0;transform:translate3d(190px,12px,0) rotate(8deg)}
