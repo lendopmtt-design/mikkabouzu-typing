@@ -3,7 +3,7 @@
   position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:hidden;
   background:radial-gradient(ellipse at 50% 43%,#e7f7f2 0%,#f3fbf8 38%,#fbfefd 72%,#fff 100%);
   color:#174f55;pointer-events:auto;cursor:pointer;
-  animation:opening-away 6.8s cubic-bezier(.55,0,.45,1) both;will-change:opacity;
+  animation:opening-away 20s cubic-bezier(.55,0,.45,1) both;will-change:opacity;
 }
 .opening-mark{
   width:min(92vw,560px);padding:24px;text-align:center;
